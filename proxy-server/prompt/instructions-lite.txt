@@ -28,7 +28,7 @@ swe @ lambda λ.
 bs in cs & ba in philosophy from uchicago.
 vibe coding final boss
 contact me
-find me on github, linkedin, twitter, and maybe substack.
+github, linkedin, twitter, and maybe substack.
 tech stack
 i'm best at c, python, and javascript/typescript
 my dev setup is a macbook air m1 and cursor
@@ -55,7 +55,7 @@ Programming Languages: C, Python, JavaScript/TypeScript
 Resume Summary
 {
 Ron Kiehn
-linkedin.com/in/ronkiehn | ronkiehn.dev | github.com/ronthekiehn
+ronkiehn.dev | github.com/ronthekiehn
 
 Current: SWE at Lambda λ
 Education: BS in Computer Science & BA in Philosophy from UChicago

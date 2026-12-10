@@ -1,7 +1,7 @@
 <section class="flex flex-col gap-2">
     <div class="flex flex-col">
         <span class="text-lg font-bold">bookshelf</span>
-        <span class="text-sm text-zinc-400">recent things i've watched, read, and listened to</span>
+        <span class="text-sm text-zinc-400">all the media i've consumed recently, updated automatically</span>
     </div>
 
         <div id="movies" class="py-2">
@@ -85,17 +85,17 @@
             }).fail(showUnavailable);
         };
 
-        showMedia('letterboxd', '#movies-grid', 'Recent movies aren’t available here right now.', (movie) => ({
+        showMedia('letterboxd', '#movies-grid', 'Error loading movies', (movie) => ({
             image: movie?.posterImage,
             title: movie?.movieTitle,
             caption: movie?.starRating ? movie.starRating + '/5' : movie?.movieTitle,
         }));
-        showMedia('goodreads', '#books-grid', 'Recent books aren’t available here right now.', (book) => ({
+        showMedia('goodreads', '#books-grid', 'Error loading books', (book) => ({
             image: book?.coverImage,
             title: book?.bookTitle,
             caption: Number.isFinite(book?.rating) ? book.rating + '/5' : book?.bookTitle,
         }));
-        showMedia('spotify-recent', '#song-grid', 'Recent songs aren’t available here right now.', (track) => ({
+        showMedia('spotify-recent', '#song-grid', 'Error loading songs', (track) => ({
             image: track?.albumImageUrl,
             title: track?.title,
             caption: track?.title,

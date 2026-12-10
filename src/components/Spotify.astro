@@ -7,7 +7,7 @@ import SpotifyIcon from '../icons/SpotifyIcon.astro';
     <div class="h-[52px] absolute inset-0 bg-gradient-radial z-0 rounded-[16px]"></div>
     <div class="relative md:mx-auto md:w-[251px] h-[48px] m-[2px] bg-black rounded-[14.5px] p-2 z-10 flex items-center">
         <SpotifyIcon />
-        <div id="spotify-status" class="my-auto text-xs" role="status">Checking Spotify…</div>
+        <div id="spotify-status" class="my-auto text-xs" role="status">Loading...</div>
         <div id="spotify-content" class="flex items-center flex-1 min-w-0">
             <div id="song" class="hidden text-xs w-full">
                 <strong id="song-title" class="block truncate"></strong>
@@ -38,7 +38,7 @@ import SpotifyIcon from '../icons/SpotifyIcon.astro';
         timeout: 5000,
       }).done((track) => {
         if (!track || track.isPlaying === false) {
-          showStatus('Not playing');
+          showStatus('Currently offline');
           return;
         }
         if (typeof track.title !== 'string' || !track.title.trim() || typeof track.artist !== 'string') {
