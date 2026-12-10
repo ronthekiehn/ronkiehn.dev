@@ -7,12 +7,9 @@ import SpotifyIcon from '../icons/SpotifyIcon.astro';
     <div class="h-[52px] absolute inset-0 bg-gradient-radial z-0 rounded-[16px]"></div>
     <div class="relative md:mx-auto md:w-[251px] h-[48px] m-[2px] bg-black rounded-[14.5px] p-2 z-10 flex items-center">
         <SpotifyIcon />
-        <div id="loading" class="my-auto">Loading...</div>
+        <div id="spotify-status" class="my-auto text-xs" role="status">Checking Spotify…</div>
         <div id="spotify-content" class="flex items-center flex-1 min-w-0">
-            <div id="offline" class="hidden my-auto">
-                Currently offline
-            </div>
-            <div id="song" class="text-xs w-full">
+            <div id="song" class="hidden text-xs w-full">
                 <strong id="song-title" class="block truncate"></strong>
                 <p id="song-artist" class="block truncate"></p>
             </div>
@@ -24,31 +21,41 @@ import SpotifyIcon from '../icons/SpotifyIcon.astro';
   import { initializeHover } from '../scripts/hover.js';
   import $ from 'jquery';
 
-  $(document).ready(function() {
-    // Initialize hover effect
+  $(() => {
     initializeHover('.spotify-hover');
-    
-    const fetchNowPlaying = () => {
-      $.getJSON('https://ronkiehn-dev.vercel.app/api/spotify', function(data) {
-        $('#loading').hide();
-        $('#spotify-content').show();
 
-        if (data) {
-          $('#offline').hide();
-          $('#song').show();
-          $('#song-title').text(data.title);
-          $('#song-artist').text(data.artist);
-        } else {
-          $('#song').hide();
-          $('#offline').show();
+    const $status = $('#spotify-status');
+    const $song = $('#song');
+    const showStatus = (message) => {
+      $song.hide();
+      $status.text(message).show();
+    };
+
+    const fetchNowPlaying = () => {
+      $.ajax({
+        url: 'https://ronkiehn-dev.vercel.app/api/spotify',
+        dataType: 'json',
+        timeout: 5000,
+      }).done((track) => {
+        if (!track || track.isPlaying === false) {
+          showStatus('Not playing');
+          return;
         }
-      }).fail(function() {
-        console.error('Error fetching now playing data');
+        if (typeof track.title !== 'string' || !track.title.trim() || typeof track.artist !== 'string') {
+          showStatus('Now playing unavailable');
+          return;
+        }
+        $('#song-title').text(track.title);
+        $('#song-artist').text(track.artist);
+        $status.hide();
+        $song.show();
+      }).fail(() => {
+        showStatus('Now playing unavailable');
+      }).always(() => {
+        setTimeout(fetchNowPlaying, 10000);
       });
     };
 
-    // Initial fetch and set interval
     fetchNowPlaying();
-    setInterval(fetchNowPlaying, 10000);
   });
 </script>

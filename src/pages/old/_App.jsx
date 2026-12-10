@@ -104,7 +104,7 @@ function App() {
               </div>
               <div className='under-text'>
                 <span>cs & philosophy @ uchicago </span>
-                <span>hire me: ronki@uchicago.edu</span>
+                <a href="https://www.linkedin.com/in/ronkiehn/" target="_blank" rel="noreferrer">find me on LinkedIn</a>
               </div>
             </div>
             {isMobile && (<div className='scroll'>

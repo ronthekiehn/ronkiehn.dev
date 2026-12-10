@@ -1,7 +1,7 @@
 <section class="flex flex-col gap-2">
     <div class="flex flex-col">
         <span class="text-lg font-bold">bookshelf</span>
-        <span class="text-sm text-zinc-400">all the media i've consumed recently, updated automatically</span>
+        <span class="text-sm text-zinc-400">recent things i've watched, read, and listened to</span>
     </div>
 
         <div id="movies" class="py-2">
@@ -48,71 +48,63 @@
     import $ from 'jquery';
 
     $(() => {
-
-        // Fetch movies
-        $.getJSON('https://ronkiehn-dev.vercel.app/api/letterboxd', function(movies) {
-            const $moviesGrid = $('#movies-grid');
-            $moviesGrid.empty();
-            
-            movies.forEach(movie => {
-                $moviesGrid.append(`
-                    <div class="flex flex-col gap-1 items-center text-center ">
-                        <img 
-                            src="${movie.posterImage}" 
-                            alt="${movie.movieTitle}"
-                            class="object-cover rounded w-full"
-                        />
-                       <span class="text-xs line-clamp-1">${movie.starRating}/5</span>
-                    </div>
-                `);
-            });
-        }).fail(function() {
-            $('#movies-grid').html('<div class="text-center text-red-500">Error loading movies</div>');
+        const fetchMedia = (endpoint) => $.ajax({
+            url: 'https://ronkiehn-dev.vercel.app/api/' + endpoint,
+            dataType: 'json',
+            timeout: 5000,
         });
+        const showStatus = ($grid, message) => {
+            $grid.empty().append($('<p>', { class: 'col-span-full text-sm text-zinc-400', text: message }));
+        };
+        const appendMedia = ($grid, { image, title, caption, square = false }) => {
+            const $card = $('<div>', { class: 'flex flex-col gap-1 items-center text-center' });
+            if (typeof image === 'string') {
+                try {
+                    const url = new URL(image);
+                    if (url.protocol === 'https:') {
+                        $card.append($('<img>', {
+                            src: url.href,
+                            alt: title,
+                            class: 'object-cover rounded w-full' + (square ? ' aspect-square' : ''),
+                        }));
+                    }
+                } catch { /* A title is still useful if the image URL is invalid. */ }
+            }
+            $card.append($('<span>', { class: 'text-xs line-clamp-1', text: caption }));
+            $grid.append($card);
+        };
+        const showMedia = (endpoint, selector, unavailable, toCard) => {
+            const $grid = $(selector);
+            const showUnavailable = () => showStatus($grid, unavailable);
+            fetchMedia(endpoint).done((items) => {
+                const cards = Array.isArray(items) ? items.map(toCard).filter((card) =>
+                    typeof card.title === 'string' && card.title.trim()) : [];
+                if (!cards.length) return showUnavailable();
+                $grid.empty();
+                cards.forEach((card) => appendMedia($grid, card));
+            }).fail(showUnavailable);
+        };
 
-        // Fetch books
-        $.getJSON('https://ronkiehn-dev.vercel.app/api/goodreads', function(books) {
-            const $booksGrid = $('#books-grid');
-            $booksGrid.empty();
-            
-            books.forEach(book => {
-                $booksGrid.append(`
-                    <div class="flex flex-col gap-1 items-center text-center">
-                        <img 
-                            src="${book.coverImage}" 
-                            alt="${book.bookTitle}"
-                            class="object-cover rounded w-full"
-                        />
-                         <span class="text-xs line-clamp-1">${book.rating}/5</span>
-                    </div>
-                `);
-            });
-        }).fail(function() {
-            $('#books-grid').html('<div class="text-center text-red-500">Error loading books</div>');
-        });
+        showMedia('letterboxd', '#movies-grid', 'Recent movies aren’t available here right now.', (movie) => ({
+            image: movie?.posterImage,
+            title: movie?.movieTitle,
+            caption: movie?.starRating ? movie.starRating + '/5' : movie?.movieTitle,
+        }));
+        showMedia('goodreads', '#books-grid', 'Recent books aren’t available here right now.', (book) => ({
+            image: book?.coverImage,
+            title: book?.bookTitle,
+            caption: Number.isFinite(book?.rating) ? book.rating + '/5' : book?.bookTitle,
+        }));
+        showMedia('spotify-recent', '#song-grid', 'Recent songs aren’t available here right now.', (track) => ({
+            image: track?.albumImageUrl,
+            title: track?.title,
+            caption: track?.title,
+            square: true,
+        }));
 
-        // Fetch songs
-        $.getJSON('https://ronkiehn-dev.vercel.app/api/spotify-recent', function(tracks) {
-            const $songGrid = $('#song-grid');
-            $songGrid.empty();
-            tracks.forEach(track => {
-                $songGrid.append(`
-                    <div class="flex flex-col gap-1 items-center text-center ">
-                        <img 
-                            src="${track.albumImageUrl}" 
-                            alt="${track.title}"
-                            class="object-cover rounded w-full aspect-square"
-                        />
-                         <span class="text-xs line-clamp-1">${track.title}</span>
-                    </div>
-                `);
-            });
-        }).fail(function() {
-            $('#song-grid').html('<div class="text-center text-red-500">Error loading songs</div>');
-        });
 
         // Fetch anime
-        $.getJSON('https://ronkiehn-dev.vercel.app/api/anime', function(animeList) {
+        fetchMedia('anime').done(function(animeList) {
             if (!Array.isArray(animeList) || animeList.length === 0) {
                 $('#anime').hide();
                 return;
