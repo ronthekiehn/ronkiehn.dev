@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import AboutMe from './components/_AboutMe.jsx';
 import ChatBot from './components/_ChatBot.jsx';
-import Spotify from './components/_Spotify.jsx';
+import LastWatched from './components/_LastWatched.jsx';
 import Projects from './components/_Projects.jsx';
 import { GitHubIcon, LinkedInIcon, GoodReadsIcon, LetterBoxdIcon, CloseIcon, TwitterIcon } from "./components/_icons.jsx"
 import './_App.css'
@@ -104,7 +104,7 @@ function App() {
               </div>
               <div className='under-text'>
                 <span>cs & philosophy @ uchicago </span>
-                <span>hire me: ronki@uchicago.edu</span>
+                <span>hire me: ronthekiehn@gmail.com</span>
               </div>
             </div>
             {isMobile && (<div className='scroll'>
@@ -126,7 +126,7 @@ function App() {
           <ChatBot />
         </div>
         <div className="spotify-section">
-          <Spotify />
+          <LastWatched />
         </div>
       </div>
       <div className={`projects-container ${showProjects || isMobile ? 'show' : 'hidden'}`}>
