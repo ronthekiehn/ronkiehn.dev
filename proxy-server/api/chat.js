@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     res.status(200).json({
       question: message,
       response: response,
-      note: "This is Ron's AI chatbot."
+      note: "This is Ron's AI chatbot. For the real Ron, email ronthekiehn@gmail.com"
     });
   } catch (error) {
     console.error('Error:', error);

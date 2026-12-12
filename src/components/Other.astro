@@ -1,7 +1,7 @@
 <section class="flex flex-col gap-2">
     <div class="flex flex-col">
-        <span class="text-lg font-bold">bookshelf</span>
-        <span class="text-sm text-zinc-400">all the media i've consumed recently, updated automatically</span>
+        <span class="text-lg font-bold">media</span>
+        <span class="text-sm text-zinc-400">movies and anime i've watched recently, updated automatically</span>
     </div>
 
         <div id="movies" class="py-2">
@@ -14,16 +14,6 @@
             </div>
         </div>
 
-        <div id="books" class="py-2">
-            <div class="flex justify-between items-center mb-3">
-                <span class="font-bold text-sm">books</span>
-                <a href="https://www.goodreads.com/user/show/153869783-ron-kiehn"  target="_blank" class="text-zinc-400 text-xs hover:underline">see all</a>
-            </div>
-            <div id="books-grid" class="grid grid-rows-2 grid-cols-4 md:grid-rows-1 md:grid-cols-8 gap-3">
-                <div class="text-center">Loading books...</div>
-            </div>
-        </div>
-        
         <div id="anime" class="py-2">
             <div class="flex justify-between items-center mb-3">
                 <span class="font-bold text-sm">anime</span>
@@ -31,15 +21,6 @@
             </div>
             <div id="anime-grid" class="grid grid-rows-2 grid-cols-4 md:grid-rows-1 md:grid-cols-8 gap-3">
                 <div class="text-center">Loading anime...</div>
-            </div>
-        </div>
-        
-        <div id="songs" class="py-2">
-            <div class="flex justify-between items-center mb-3">
-                <span class="font-bold text-sm">songs</span>
-            </div>
-            <div id="song-grid" class="grid grid-rows-2 grid-cols-4 md:grid-rows-1 md:grid-cols-8 gap-3">
-                <div class="text-center">Loading songs...</div>
             </div>
         </div>
 </section>
@@ -56,7 +37,7 @@
         const showStatus = ($grid, message) => {
             $grid.empty().append($('<p>', { class: 'col-span-full text-sm text-zinc-400', text: message }));
         };
-        const appendMedia = ($grid, { image, title, caption, square = false }) => {
+        const appendMedia = ($grid, { image, title, caption }) => {
             const $card = $('<div>', { class: 'flex flex-col gap-1 items-center text-center' });
             if (typeof image === 'string') {
                 try {
@@ -65,7 +46,7 @@
                         $card.append($('<img>', {
                             src: url.href,
                             alt: title,
-                            class: 'object-cover rounded w-full' + (square ? ' aspect-square' : ''),
+                            class: 'object-cover rounded w-full',
                         }));
                     }
                 } catch { /* A title is still useful if the image URL is invalid. */ }
@@ -90,42 +71,10 @@
             title: movie?.movieTitle,
             caption: movie?.starRating ? movie.starRating + '/5' : movie?.movieTitle,
         }));
-        showMedia('goodreads', '#books-grid', 'Error loading books', (book) => ({
-            image: book?.coverImage,
-            title: book?.bookTitle,
-            caption: Number.isFinite(book?.rating) ? book.rating + '/5' : book?.bookTitle,
+        showMedia('anime', '#anime-grid', 'Error loading anime', (anime) => ({
+            image: anime?.imageUrl,
+            title: anime?.title,
+            caption: Number.isFinite(anime?.rating) && anime.rating > 0 ? anime.rating + '/10' : anime?.title,
         }));
-        showMedia('spotify-recent', '#song-grid', 'Error loading songs', (track) => ({
-            image: track?.albumImageUrl,
-            title: track?.title,
-            caption: track?.title,
-            square: true,
-        }));
-
-
-        // Fetch anime
-        fetchMedia('anime').done(function(animeList) {
-            if (!Array.isArray(animeList) || animeList.length === 0) {
-                $('#anime').hide();
-                return;
-            }
-
-            const $animeGrid = $('#anime-grid');
-            $animeGrid.empty();
-            animeList.forEach(anime => {
-                $animeGrid.append(`
-                    <div class="flex flex-col gap-1 items-center text-center ">
-                        <img 
-                            src="${anime.imageUrl}" 
-                            alt="${anime.title}"
-                            class="object-cover rounded w-full"
-                        />
-                         <span class="text-xs line-clamp-1">${anime.rating}/10</span>
-                    </div>
-                `);
-            });
-        }).fail(function() {
-            $('#anime').hide();
-        });
     });
 </script>

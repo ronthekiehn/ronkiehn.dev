@@ -102,11 +102,9 @@
                     <a href="#chatbot" class="text-white hover:underline transition-all font-bold">chatbot</a>
                 </li>
                 <li class="pt-2 mt-2">
-                    <a href="#bookshelf" class="text-white hover:underline transition-all font-bold">bookshelf</a>
+                    <a href="#media" class="text-white hover:underline transition-all font-bold">media</a>
                 </li>
-                <li><a href="#songs" class="text-white hover:underline transition-all pl-3">songs</a></li>
                 <li><a href="#anime" class="text-white hover:underline transition-all pl-3">anime</a></li>
-                <li><a href="#books" class="text-white hover:underline transition-all pl-3">books</a></li>
                 <li><a href="#movies" class="text-white hover:underline transition-all pl-3">movies</a></li>
             </ul>
             <div class="mt-4 mb-3 mx-auto relative divider h-[1px] w-11/12 bg-zinc-600">
@@ -373,7 +371,7 @@
             e.stopPropagation();
             const hash = $(this).attr('href');
             
-            if (hash === '#projects' || hash === '#chatbot' || hash === '#bookshelf') {
+            if (hash === '#projects' || hash === '#chatbot' || hash === '#media') {
                 // Switch to the correct tab and scroll to switcher
                 window.location.hash = hash;
                 setTimeout(() => {
@@ -395,9 +393,9 @@
                         }, 500);
                     }
                 }, 100);
-            } else if (hash === '#songs' || hash === '#anime' || hash === '#books' || hash === '#movies') {
-                // Switch to bookshelf tab and scroll to section
-                window.location.hash = '#bookshelf';
+            } else if (hash === '#anime' || hash === '#movies') {
+                // Switch to media tab and scroll to section
+                window.location.hash = '#media';
                 setTimeout(() => {
                     const target = $(hash);
                     if (target.length) {
