@@ -10,13 +10,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.2.6",
-    "@astrojs/react": "^4.2.7",
-    "@astrojs/tailwind": "^6.0.2",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/react": "^7.1.10",
     "@types/alpinejs": "^3.13.11",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "astro": "^5.7.11",
+    "astro": "^7.5.1",
     "marked": "^15.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -28,9 +27,19 @@
     "@types/jquery": "^3.5.32",
     "@types/three": "^0.170.0",
     "jquery": "^3.7.1",
-    "tailwindcss-motion": "^1.0.1"
+    "tailwindcss-motion": "^1.0.1",
+    "autoprefixer": "^10.5.0"
   },
   "engines": {
     "node": "24.x"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
